@@ -231,7 +231,7 @@ export default function App() {
 
   // Payment Dashboard States
   const [activePaymentTab, setActivePaymentTab] = useState<'upi' | 'payu'>('upi');
-  const [upiId, setUpiId] = useState('jonesy1238@okaxis');
+  const [upiId, setUpiId] = useState('9080540047@yespop');
   const [upiName, setUpiName] = useState('NeuralSync 40');
   const [promoCode, setPromoCode] = useState('BETA50');
   const [promoApplied, setPromoApplied] = useState(true);
