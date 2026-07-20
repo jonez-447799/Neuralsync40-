@@ -1,0 +1,56 @@
+{
+  "entities": {
+    "ResearchQuery": {
+      "title": "ResearchQuery",
+      "description": "Grounded search questions and responses executed by the community.",
+      "type": "object",
+      "properties": {
+        "query": { "type": "string" },
+        "response": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "likes": { "type": "number" },
+        "isPublic": { "type": "boolean" }
+      },
+      "required": ["query", "response", "timestamp", "isPublic"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "User emails registered for the NeuralSync 40 research circle.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["email", "timestamp"]
+    },
+    "UPITransaction": {
+      "title": "UPITransaction",
+      "description": "Indian Unified Payments Interface instant scanner records for manual ledger validation.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "utr": { "type": "string" },
+        "amountInr": { "type": "number" },
+        "amountUsd": { "type": "number" },
+        "promoCodeUsed": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["email", "utr", "amountInr", "amountUsd", "timestamp", "status"]
+    }
+  },
+  "firestore": {
+    "/research_queries/{queryId}": {
+      "schema": "#/entities/ResearchQuery",
+      "description": "Collection of community search queries."
+    },
+    "/leads/{leadId}": {
+      "schema": "#/entities/Lead",
+      "description": "Collection of registered leads."
+    },
+    "/upi_transactions/{transactionId}": {
+      "schema": "#/entities/UPITransaction",
+      "description": "Collection of incoming scan payments requiring verification."
+    }
+  }
+}
