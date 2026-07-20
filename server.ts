@@ -69,7 +69,7 @@ Your objective is to answer user queries with objective, scientific information 
 // GET MERCHANT CONFIGURATION (UPI details for client QR generation)
 app.get('/api/payment/config', (req, res) => {
   res.json({
-    upiId: process.env.MERCHANT_UPI_ID || 'jonesy1238@okaxis',
+    upiId: process.env.MERCHANT_UPI_ID || '9080540047@yespop',
     upiName: process.env.MERCHANT_UPI_NAME || 'NeuralSync 40'
   });
 });
